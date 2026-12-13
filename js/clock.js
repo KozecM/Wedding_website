@@ -5,7 +5,11 @@ $(document).ready(function() {
   let currentDate = new Date();
 
   // Target future date/24 hour time/Timezone
-  let targetDate = moment.tz("2027-07-10 3:00", "America/Los_Angeles");
+  let targetDate = moment.tz(
+    "2027-07-10 03:00",
+    "YYYY-MM-DD HH:mm",
+    "America/Los_Angeles"
+  );
 
   // Calculate the difference in seconds between the future and current date
   let diff = targetDate / 1000 - currentDate.getTime() / 1000;
