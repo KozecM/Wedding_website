@@ -6,10 +6,15 @@ $(document).ready(function() {
 
   // Target future date/24 hour time/Timezone
   let targetDate = moment.tz(
-    "2027-07-10 03:00",
+    "2027-07-10 16:00",
     "YYYY-MM-DD HH:mm",
     "America/Los_Angeles"
   );
+
+  if (!targetDate.isValid()) {
+    console.error("Invalid countdown target date.");
+    return;
+  }
 
   // Calculate the difference in seconds between the future and current date
   let diff = targetDate / 1000 - currentDate.getTime() / 1000;
